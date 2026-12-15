@@ -21,9 +21,6 @@ concurrency:
 jobs:
   city:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -37,5 +34,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+  deploy:
+    needs: city
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
