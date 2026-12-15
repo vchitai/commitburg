@@ -1,0 +1,41 @@
+# Copy to .github/workflows/commitburg.yml in your repository.
+# In the repository settings, set Pages > Source to "GitHub Actions".
+#
+# Note: the site contains every file path and author name in the history.
+# Think twice before publishing it from a private repository.
+name: Commitburg
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the whole history; the default is the latest commit only
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: vchitai/commitburg@v1
+        with:
+          out: site
+          url: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

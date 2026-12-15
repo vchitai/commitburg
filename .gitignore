@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+packages/viewer/public/city.json
+npm-dist/
+# the action runs straight from the repository, so its bundle is committed
+!action/dist/

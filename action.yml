@@ -1,0 +1,38 @@
+name: Commitburg
+description: Replay this repository's Git history as a 3D city and write it out as a static site.
+author: Vong Chi Tai
+branding:
+  icon: home
+  color: green
+
+inputs:
+  out:
+    description: Folder to write the static site to.
+    default: site
+  url:
+    description: Public address of the site. Set it so link previews can find their image.
+    default: ''
+  since:
+    description: Only read history after this date. For very large repositories.
+    default: ''
+  max-changes:
+    description: Above this many file changes, commits are merged per author per day.
+    default: '50000'
+
+runs:
+  using: composite
+  steps:
+    # Inputs go through the environment, never straight into the command line,
+    # so a value containing shell syntax cannot run as code.
+    - shell: bash
+      env:
+        COMMITBURG_OUT: ${{ inputs.out }}
+        COMMITBURG_URL: ${{ inputs.url }}
+        COMMITBURG_SINCE: ${{ inputs.since }}
+        COMMITBURG_MAX_CHANGES: ${{ inputs.max-changes }}
+      run: |
+        node "${{ github.action_path }}/action/dist/commitburg.mjs" build \
+          --out "$COMMITBURG_OUT" \
+          --url "$COMMITBURG_URL" \
+          --since "$COMMITBURG_SINCE" \
+          --max-changes "$COMMITBURG_MAX_CHANGES"

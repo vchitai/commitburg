@@ -1,0 +1,10 @@
+{
+  "name": "@commitburg/generator",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "bin": { "commitburg": "src/cli.ts" },
+  "dependencies": {
+    "@commitburg/core": "workspace:*"
+  }
+}
