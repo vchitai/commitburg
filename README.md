@@ -5,6 +5,8 @@ directory a district, and every floor is painted in the colour of the author who
 
 ![pocketbase replayed as a city](docs/city.jpg)
 
+**[See it running: vchitai.github.io/commitburg](https://vchitai.github.io/commitburg/)**
+
 **Status: first release, 0.1.0.** Replay, Kenney models, construction animation, shareable
 links, image and video export, a one-command static site and a GitHub Action all work.
 Not yet done: `city.yml` overrides, live mode. Frame costs are measured on one machine only.
@@ -175,6 +177,7 @@ packages/
 scripts/
   check-city.ts  replay a city.json and report lot stability and timings
 examples/        prebuilt city.json files
+pages/           the project's own site; `node scripts/build-pages.mjs` puts it together with the viewer and the examples
 ```
 
 The generator only records facts from Git. Every mapping rule lives in `core` and runs in

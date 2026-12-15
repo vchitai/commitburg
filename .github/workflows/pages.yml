@@ -1,0 +1,38 @@
+# Publishes the project's own site: the page in pages/, the prebuilt viewer and the example cities.
+name: Site
+on:
+  push:
+    branches: [main]
+    paths:
+      - pages/**
+      - action/dist/**
+      - examples/**
+      - scripts/build-pages.mjs
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      # only copies files: nothing to install
+      - run: node scripts/build-pages.mjs site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
