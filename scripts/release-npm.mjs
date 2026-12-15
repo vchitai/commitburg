@@ -41,7 +41,7 @@ cpSync(join(root, 'README.md'), join(dist, 'README.md'));
 writeFileSync(join(dist, 'package.json'), `${JSON.stringify({
   name: meta.name,
   version: meta.version ?? '0.1.0',
-  description: 'A Git repository replayed as a city: every file a building, tests and docs standing on the lot of the file they are about.',
+  description: "See what you've built, as a 3D city: a Git history replayed, every file a building, every floor in the colour of its author.",
   license: meta.license,
   author: 'Vong Chi Tai',
   repository: { type: 'git', url: 'git+https://github.com/vchitai/' + meta.name + '.git' },

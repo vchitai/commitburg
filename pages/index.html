@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Commitburg: a Git history, replayed as a city</title>
-  <meta name="description" content="Every file is a building, every floor painted in the colour of whoever added it. Press play and the town goes up commit by commit." />
+  <title>Commitburg: see what you've built, as a 3D city</title>
+  <meta name="description" content="Your repository's whole history, replayed as a 3D city. Every file goes up as a building, every floor in the colour of whoever added it, and releases set off fireworks. Years of work in 45 seconds." />
   <meta property="og:title" content="Commitburg" />
-  <meta property="og:description" content="A Git history, replayed as a city." />
+  <meta property="og:description" content="See what you've built, as a 3D city." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://vchitai.github.io/commitburg/app/city-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -126,15 +126,15 @@
         Commitburg
         <a href="https://github.com/vchitai/commitburg">GitHub</a>
       </div>
-      <h1>A Git history, replayed as a city.</h1>
-      <p class="lead">Every file is a building, every top-level directory a district, and every floor is painted in the colour of whoever added it. Press play and the town goes up commit by commit.</p>
+      <h1>See what you've built, as a 3D city.</h1>
+      <p class="lead">Your repository's whole history, replayed. Every file goes up as a building, every floor in the colour of whoever added it, and releases set off fireworks. Years of work in 45 seconds.</p>
       <form class="look" id="look" novalidate>
-        <label for="repo">Look at any public repository</label>
+        <label for="repo">Paste your repository and see your city</label>
         <div class="row">
           <input id="repo" name="repo" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github.com/owner/project" />
-          <button class="button ink" type="submit">Preview</button>
+          <button class="button ink" type="submit">Build it</button>
         </div>
-        <p class="why" id="why">A preview from the list of files as it is today. It has no history, so no authors and no replay: for those, add the action below to the repository.</p>
+        <p class="why" id="why">A preview of the town as it stands today, from the list of files, with no sign-in. The full replay, with every author's colour, takes one workflow file: it is further down.</p>
       </form>
     </div>
 
@@ -149,20 +149,20 @@
   <main>
     <section id="reads">
     <div class="wrap">
-      <h2>What stands for what</h2>
-      <p>Nothing in the town is decoration pretending to be data, and the scenery says so. These are the ones worth knowing before you press play.</p>
+      <h2>What you will find in it</h2>
+      <p>Who built what, where the work is now, and what has been left alone. A file tree hides all three. Your city shows them.</p>
       <dl class="reads">
-        <div><dt>A house</dt><dd>A source file under 150 lines. The roof colour is the language.</dd></div>
-        <div><dt>A tower</dt><dd>A larger source file. Each storey carries the colour of the author whose commit added it.</dd></div>
-        <div><dt>A tan shed behind it</dt><dd>A test of the file on that lot, wherever in the repository the test lives. A street of houses with no sheds is untested code.</dd></div>
-        <div><dt>Grass and a tree in front</dt><dd>A doc about the file on that lot.</dd></div>
-        <div><dt>Plain office block</dt><dd>Machine-written code. One storey whatever its size, and no author colours.</dd></div>
+        <div><dt>A tower in one colour</dt><dd>One author took that file all the way up. Each storey is the colour of whoever made the file tall enough to need it, so stripes mean many hands.</dd></div>
+        <div><dt>Houses with no shed</dt><dd>Source files with no test in sight. A test stands as a tan shed on the lot of the file it tests, wherever in the repository it lives.</dd></div>
+        <div><dt>Grey, washed-out streets</dt><dd>Nobody has committed there for two years.</dd></div>
+        <div><dt>Yellow lots, barriers</dt><dd>Where the work is now: three or more commits in the last 30 days of the replay.</dd></div>
+        <div><dt>Buildings coming down</dt><dd>Deleted files. A big cleanup clears a whole street.</dd></div>
+        <div><dt>Cars crossing town</dt><dd>One commit changed files in two districts. The car is the colour of its author.</dd></div>
+        <div><dt>A worker in a hard hat</dt><dd>That file was just added, or just grew a floor.</dd></div>
+        <div><dt>Fireworks over the square</dt><dd>A tag was reached: a release.</dd></div>
+        <div><dt>Plain office blocks</dt><dd>Machine-written code. One storey however large, so generated files cannot take over the skyline.</dd></div>
+        <div><dt>A park, or grass and a tree</dt><dd>Docs. On the lot of the file they are about when the name says which, in a park of their own when it does not.</dd></div>
         <div><dt>Factory, tank, shop</dt><dd>Infrastructure such as Dockerfiles and CI, data such as SQL and migrations, interfaces such as proto and OpenAPI.</dd></div>
-        <div><dt>Yellow lot, barriers</dt><dd>Three or more commits in the last 30 days of replay time.</dd></div>
-        <div><dt>Grey, washed out</dt><dd>No commit for two years.</dd></div>
-        <div><dt>Cars</dt><dd>One commit changed files in both districts. Coloured by author.</dd></div>
-        <div><dt>A worker in a hard hat</dt><dd>That file was just added, or grew a floor.</dd></div>
-        <div><dt>Fireworks</dt><dd>A tag was reached: a release.</dd></div>
         <div><dt>People, birds, clouds</dt><dd>Nothing. They are there so the town looks lived in.</dd></div>
       </dl>
       <p class="aside">Tests and docs are matched to source files by name alone. It is a guess, not coverage measured by running anything, and the panel in the viewer says so. The <a href="https://github.com/vchitai/commitburg#how-it-reads">full table</a> is in the README.</p>
@@ -171,20 +171,20 @@
 
     <section id="cities">
     <div class="wrap">
-      <h2>Three histories to watch</h2>
-      <p>Each starts replaying from its first commit. Space pauses, drag turns the view, scroll zooms, and a click on a building shows its file.</p>
+      <h2>Or watch what others have built</h2>
+      <p>Three open-source histories, each replayed from its first commit in 45 seconds. Space pauses, drag turns the view, scroll zooms, and a click on a building shows its file.</p>
       <div class="cities">
         <a href="app/?data=../cities/pocketbase.city.json">
           <img src="shots/pocketbase.jpg" alt="pocketbase as a city" loading="lazy" width="960" height="600" />
-          <div class="cap"><b>pocketbase/pocketbase</b><span>2,204 commits, 811 buildings standing</span></div>
+          <div class="cap"><b>pocketbase/pocketbase</b><span>Four years, 2,204 commits. 811 buildings standing, 562 torn down on the way.</span></div>
         </a>
         <a href="app/?data=../cities/gin.city.json">
           <img src="shots/gin.jpg" alt="gin as a city" loading="lazy" width="960" height="600" />
-          <div class="cap"><b>gin-gonic/gin</b><span>1,304 commits, 129 buildings standing</span></div>
+          <div class="cap"><b>gin-gonic/gin</b><span>Twelve years and 431 authors for 129 buildings.</span></div>
         </a>
         <a href="app/?data=../cities/ky.city.json">
           <img src="shots/ky.jpg" alt="ky as a city" loading="lazy" width="960" height="600" />
-          <div class="cap"><b>sindresorhus/ky</b><span>596 commits, 116 buildings standing</span></div>
+          <div class="cap"><b>sindresorhus/ky</b><span>Eight years, 596 commits, 100 releases. Count the fireworks.</span></div>
         </a>
       </div>
     </div>
@@ -192,8 +192,8 @@
 
     <section id="yours">
     <div class="wrap">
-      <h2>Put your own repository on GitHub Pages</h2>
-      <p>The action reads the history on GitHub's runner and writes a static site: the viewer, its models and one data file. It needs no Node setup and no install step.</p>
+      <h2>Show the whole team what they built</h2>
+      <p>One workflow file puts the full replay on GitHub Pages, every floor in its author's colour, and rebuilds it on every push. There is nothing to install.</p>
       <div class="two">
         <ol class="steps">
           <li><b>Copy the workflow</b><p>Save it as <code>.github/workflows/commitburg.yml</code> in your repository.</p></li>
@@ -293,7 +293,7 @@ jobs:
 
     function startCity() {
       const frame = document.createElement('iframe');
-      frame.title = 'pocketbase replayed as a city';
+      frame.title = 'pocketbase replayed as a 3D city';
       frame.setAttribute('aria-hidden', 'true');
       frame.tabIndex = -1;
       frame.src = 'app/?data=../cities/pocketbase.city.json';

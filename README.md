@@ -1,7 +1,9 @@
 # Commitburg
 
-Watch a Git repository grow into a city. Every file is a building, every top-level
-directory a district, and every floor is painted in the colour of the author who added it.
+See what you've built, as a 3D city. Commitburg replays the whole history of a Git repository:
+every file goes up as a building, every top-level directory is a district, and every floor is
+painted in the colour of the author who added it. Releases set off fireworks. Years of work
+in 45 seconds.
 
 ![pocketbase replayed as a city](docs/city.jpg)
 
