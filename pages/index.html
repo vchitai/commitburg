@@ -69,10 +69,11 @@
     h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 720; letter-spacing: -0.02em; text-wrap: balance; }
     h2 + p { margin-top: 12px; color: var(--dim); max-width: var(--measure); font-size: 17px; }
 
-    .reads { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 44px; }
-    .reads div { display: grid; grid-template-columns: 132px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; }
-    .reads dt { font-weight: 650; }
-    .reads dd { margin: 0; color: var(--dim); }
+    .reads { margin: 34px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 30px 22px; }
+    .reads div { font-size: 15px; }
+    .reads img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #a9cd8a; }
+    .reads dt { margin-top: 12px; font-weight: 650; }
+    .reads dd { margin: 3px 0 0; color: var(--dim); }
     .aside { margin-top: 24px; font-size: 14.5px; color: var(--dim); max-width: var(--measure); }
 
     .cities { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
@@ -103,7 +104,7 @@
     @media (max-width: 820px) {
       .two { grid-template-columns: minmax(0, 1fr); gap: 26px; }
       main section { padding: 56px 18px; }
-      .reads div { grid-template-columns: 1fr; gap: 2px; }
+      .reads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
       .hero .pitch { padding: 18px 18px 16px; }
       .down { display: none; }
     }
@@ -152,18 +153,18 @@
       <h2>What you will find in it</h2>
       <p>Who built what, where the work is now, and what has been left alone. A file tree hides all three. Your city shows them.</p>
       <dl class="reads">
-        <div><dt>A tower in one colour</dt><dd>One author took that file all the way up. Each storey is the colour of whoever made the file tall enough to need it, so stripes mean many hands.</dd></div>
-        <div><dt>Houses with no shed</dt><dd>Source files with no test in sight. A test stands as a tan shed on the lot of the file it tests, wherever in the repository it lives.</dd></div>
-        <div><dt>Grey, washed-out streets</dt><dd>Nobody has committed there for two years.</dd></div>
-        <div><dt>Yellow lots, barriers</dt><dd>Where the work is now: three or more commits in the last 30 days of the replay.</dd></div>
-        <div><dt>Buildings coming down</dt><dd>Deleted files. A big cleanup clears a whole street.</dd></div>
-        <div><dt>Cars crossing town</dt><dd>One commit changed files in two districts. The car is the colour of its author.</dd></div>
-        <div><dt>A worker in a hard hat</dt><dd>That file was just added, or just grew a floor.</dd></div>
-        <div><dt>Fireworks over the square</dt><dd>A tag was reached: a release.</dd></div>
-        <div><dt>Plain office blocks</dt><dd>Machine-written code. One storey however large, so generated files cannot take over the skyline.</dd></div>
-        <div><dt>A park, or grass and a tree</dt><dd>Docs. On the lot of the file they are about when the name says which, in a park of their own when it does not.</dd></div>
-        <div><dt>Factory, tank, shop</dt><dd>Infrastructure such as Dockerfiles and CI, data such as SQL and migrations, interfaces such as proto and OpenAPI.</dd></div>
-        <div><dt>People, birds, clouds</dt><dd>Nothing. They are there so the town looks lived in.</dd></div>
+        <div><img src="shots/what-house.jpg" alt="A small house with a blue pitched roof on its lot." loading="lazy" width="640" height="480" /><dt>A house</dt><dd>A source file under 150 lines. The roof colour is the language.</dd></div>
+        <div><img src="shots/what-tower.jpg" alt="A seven-storey tower whose storeys are grey, pink and yellow." loading="lazy" width="640" height="480" /><dt>A tower</dt><dd>A larger source file. Each storey is the colour of whoever made the file tall enough to need it. This is <code>context.go</code> in gin: seven storeys, five authors.</dd></div>
+        <div><img src="shots/what-shed.jpg" alt="A house with a tan shed standing on the same lot." loading="lazy" width="640" height="480" /><dt>A tan shed</dt><dd>A test of the file on that lot, wherever in the repository the test lives. A street of houses with no sheds is code with no test in sight.</dd></div>
+        <div><img src="shots/what-doc.jpg" alt="A house with a patch of grass and a tree at the front corner of its lot." loading="lazy" width="640" height="480" /><dt>Grass and a tree in front</dt><dd>A doc about the file on that lot. A doc about no one file stands in a park of its own.</dd></div>
+        <div><img src="shots/what-office.jpg" alt="A plain grey office block with dark bands and no colours." loading="lazy" width="640" height="480" /><dt>A plain office block</dt><dd>Machine-written code. One plain block whatever its size, with no author colours, so generated files cannot take over the skyline.</dd></div>
+        <div><img src="shots/what-works.jpg" alt="A factory with two chimneys beside a warehouse." loading="lazy" width="640" height="480" /><dt>Factory, warehouse</dt><dd>Infrastructure such as Dockerfiles and CI. Data such as SQL and migrations.</dd></div>
+        <div><img src="shots/what-site.jpg" alt="A house on a yellow lot with concrete barriers and a traffic cone." loading="lazy" width="640" height="480" /><dt>Yellow lot, barriers</dt><dd>Where the work is now: three or more commits in the last 30 days of the replay.</dd></div>
+        <div><img src="shots/what-grey.jpg" alt="The same kind of house with its roof and lot faded to grey." loading="lazy" width="640" height="480" /><dt>Grey and washed out</dt><dd>Nobody has committed there for two years.</dd></div>
+        <div><img src="shots/what-car.jpg" alt="A delivery van on a road by a junction." loading="lazy" width="640" height="480" /><dt>A car on the road</dt><dd>One commit changed files in two districts. The car is the colour of its author.</dd></div>
+        <div><img src="shots/what-worker.jpg" alt="A small figure in a yellow hard hat standing by the door of a house." loading="lazy" width="640" height="480" /><dt>A worker in a hard hat</dt><dd>That file was just added, or just grew a floor.</dd></div>
+        <div><img src="shots/what-fireworks.jpg" alt="Red and blue sparks in the sky over the mountains." loading="lazy" width="640" height="480" /><dt>Fireworks</dt><dd>A tag was reached: a release.</dd></div>
+        <div><img src="shots/what-scenery.jpg" alt="Two people walking, two gulls and a cloud." loading="lazy" width="640" height="480" /><dt>People, birds, clouds</dt><dd>Nothing. They are there so the town looks lived in.</dd></div>
       </dl>
       <p class="aside">Tests and docs are matched to source files by name alone. It is a guess, not coverage measured by running anything, and the panel in the viewer says so. The <a href="https://github.com/vchitai/commitburg#how-it-reads">full table</a> is in the README.</p>
     </div>
